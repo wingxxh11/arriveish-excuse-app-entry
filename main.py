@@ -55,12 +55,20 @@ def build_entry():
 
 
 def validate(text):
-    """Mirror the sealed gate: UTF-8, 1-500 chars, not blank."""
+    """Mirror the sealed gate: UTF-8, 1-500 chars, not blank.
+
+    Also require the listing beats the judge brief rewards:
+    the app name up front and a download close at the end.
+    """
     if not text.strip():
         raise ValueError("entry is blank")
     if not 1 <= len(text) <= 500:
         raise ValueError(f"entry length {len(text)} outside 1-500")
     text.encode("utf-8")
+    if not text.startswith(APP_NAME):
+        raise ValueError("listing must open with the app name")
+    if f"Download {APP_NAME}" not in text:
+        raise ValueError("listing must close with a download invite")
     return text
 
 
